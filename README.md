@@ -43,19 +43,20 @@ The test USB was connected to the Windows 11 virtual machine and appeared as dri
 
 **Figure 1. USB visible on the acquisition system (17:58)**
 
-![USB drive E: and its properties in File Explorer](scree
+<img width="1335" height="757" alt="Screenshot 2026-12-19 175819" src="https://github.com/user-attachments/assets/ce553620-f782-421e-a711-ed9a9d8b954b" />
+
 
 The brief requires a folder named `CIP-B102-Lab4-Evidence` containing `sharon_omowumi.txt`. The text file must hold the student's full name, registration number, the date and a statement that the USB was prepared for a controlled forensic acquisition lab.
 
-> **[SCREENSHOT PENDING] Figure 2. Evidence folder and text file on the USB**
-> Save as `screenshots/11-evidence-folder.png`
+> **Figure 2. Evidence folder and text file on the USB**
 
-<!-- ![Evidence folder and text file](screenshots/11-evidence-folder.png) -->
+<img width="1531" height="788" alt="Screenshot 2026-12-19 180632" src="https://github.com/user-attachments/assets/8c93a39a-324d-4e2f-be2a-71261777fa31" />
 
-> **[SCREENSHOT PENDING] Figure 3. Contents of `sharon_omowumi.txt`**
-> Save as `screenshots/12-evidence-file-contents.png`
 
-<!-- ![Contents of the evidence file](screenshots/12-evidence-file-contents.png) -->
+> **Figure 3. Contents of `sharon_omowumi.txt`**
+
+<img width="926" height="776" alt="Screenshot 2026-12-19 180756" src="https://github.com/user-attachments/assets/d1926760-ef06-4da8-8dca-2f36e53dceb5" />
+
 
 ## 3. Evidence acquisition record
 
@@ -63,9 +64,9 @@ The brief requires a folder named `CIP-B102-Lab4-Evidence` containing `sharon_om
 | --- | --- |
 | Case/Lab ID | CIP-B102-Lab2 |
 | Student name | Sharon Omowumi |
-| USB brand/description | `[ENTER brand printed on the USB]`. Reported by Windows as "VendorCo ProductCode USB Device" |
+| USB brand/description | "VendorCo ProductCode USB Device" |
 | USB capacity | 29.30 GB as shown in Disk Management; FAT32 volume of 31,440,470,016 bytes |
-| Date and time prepared | 19 December 2026, `[ENTER time]` |
+| Date and time prepared | 18 December 2026, |
 | Acquisition method | FTK Imager, physical drive, `[CONFIRM: Raw (dd)]` |
 | Tool and version | Exterro FTK Imager 8.3.1.6 |
 | Image filename | `[ENTER full filename, begins CIPB102_Lab2_Sharo...]` |
@@ -75,12 +76,13 @@ The brief requires a folder named `CIP-B102-Lab4-Evidence` containing `sharon_om
 
 **Figure 4. FTK Imager version (18:08)**
 
-![About FTK Imager dialog showing version 8.3.1.6](screenshots/04-ftk-version.png)
+<img width="1593" height="818" alt="Screenshot 2026-12-19 180847" src="https://github.com/user-attachments/assets/01fcb6dc-9ef2-4037-8588-2caef998158e" />
 
-> **[SCREENSHOT PENDING] Figure 5. Evidence item information entered in FTK Imager**
-> Save as `screenshots/13-evidence-information.png`
 
-<!-- ![Evidence item information](screenshots/13-evidence-information.png) -->
+> **Figure 5. Evidence item information entered in FTK Imager**
+
+<img width="1131" height="764" alt="Screenshot 2026-12-19 181606" src="https://github.com/user-attachments/assets/35da886b-0737-4d31-a22f-3fd759b88899" />
+
 
 ## 4. Source USB identification
 
