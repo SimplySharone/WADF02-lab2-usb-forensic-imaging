@@ -1,2 +1,251 @@
-# WADF02-lab2-usb-forensic-imaging
-WADF202 Lab 2 (ICDFA): forensic imaging of a USB drive with FTK Imager, with hash verification, image validation and a documented acquisition report.
+# Lab 2: USB Image Acquisition and Hash Verification
+
+| | |
+| --- | --- |
+| **Student** | Sharon Omowumi |
+| **Registration number** | FDFC2617050 |
+| **Course** | WADF202, Computer and Digital Forensics |
+| **Cohort** | FCDF-COHORT-11, L1/S2 |
+| **Institution** | International Cybersecurity & Digital Forensics Academy (ICDFA) |
+| **Date of examination** | 19 December 2026 |
+| **Platform** | Windows 11 virtual machine (VirtualBox), FTK Imager 8.3.1.6 |
+
+## Contents
+
+1. [Introduction and objectives](#1-introduction-and-objectives)
+2. [Evidence preparation](#2-evidence-preparation)
+3. [Evidence acquisition record](#3-evidence-acquisition-record)
+4. [Source USB identification](#4-source-usb-identification)
+5. [Image acquisition](#5-image-acquisition)
+6. [Hash verification](#6-hash-verification)
+7. [Image validation](#7-image-validation)
+8. [Risks of low-level imaging tools](#8-risks-of-low-level-imaging-tools)
+9. [Reflection](#9-reflection)
+10. [Conclusion](#10-conclusion)
+11. [Required evidence checklist](#11-required-evidence-checklist)
+
+## 1. Introduction and objectives
+
+This report documents the forensic acquisition of a USB flash drive under controlled laboratory conditions. The examiner acted as a junior digital forensic trainee.
+
+Forensic disk imaging creates a bit-for-bit copy of a storage device. Unlike an ordinary file copy, it also captures deleted data, unallocated space, slack space and file system metadata. Analysis can then be done on the image, leaving the original evidence unaltered.
+
+The objectives were to:
+
+1. Prepare and document controlled USB evidence.
+2. Acquire a forensic image of the whole USB device.
+3. Compare hashes of the source and the image.
+4. Confirm that the expected evidence file is present in the image.
+
+## 2. Evidence preparation
+
+The test USB was connected to the Windows 11 virtual machine and appeared as drive E:.
+
+**Figure 1. USB visible on the acquisition system (17:58)**
+
+![USB drive E: and its properties in File Explorer](scree
+
+The brief requires a folder named `CIP-B102-Lab4-Evidence` containing `sharon_omowumi.txt`. The text file must hold the student's full name, registration number, the date and a statement that the USB was prepared for a controlled forensic acquisition lab.
+
+> **[SCREENSHOT PENDING] Figure 2. Evidence folder and text file on the USB**
+> Save as `screenshots/11-evidence-folder.png`
+
+<!-- ![Evidence folder and text file](screenshots/11-evidence-folder.png) -->
+
+> **[SCREENSHOT PENDING] Figure 3. Contents of `sharon_omowumi.txt`**
+> Save as `screenshots/12-evidence-file-contents.png`
+
+<!-- ![Contents of the evidence file](screenshots/12-evidence-file-contents.png) -->
+
+## 3. Evidence acquisition record
+
+| Field | Entry |
+| --- | --- |
+| Case/Lab ID | CIP-B102-Lab2 |
+| Student name | Sharon Omowumi |
+| USB brand/description | `[ENTER brand printed on the USB]`. Reported by Windows as "VendorCo ProductCode USB Device" |
+| USB capacity | 29.30 GB as shown in Disk Management; FAT32 volume of 31,440,470,016 bytes |
+| Date and time prepared | 19 December 2026, `[ENTER time]` |
+| Acquisition method | FTK Imager, physical drive, `[CONFIRM: Raw (dd)]` |
+| Tool and version | Exterro FTK Imager 8.3.1.6 |
+| Image filename | `[ENTER full filename, begins CIPB102_Lab2_Sharo...]` |
+| Image storage location | `C:\CIP-B102-Lab2\Foresnsic_Images\` (folder name spelled as created) |
+| Hash algorithms used | MD5 and SHA-1 (FTK Imager); SHA-256 `[PENDING]` |
+| Write protection | `[CONFIRM: write blocker or read-only setting used, or none]` |
+
+**Figure 4. FTK Imager version (18:08)**
+
+![About FTK Imager dialog showing version 8.3.1.6](screenshots/04-ftk-version.png)
+
+> **[SCREENSHOT PENDING] Figure 5. Evidence item information entered in FTK Imager**
+> Save as `screenshots/13-evidence-information.png`
+
+<!-- ![Evidence item information](screenshots/13-evidence-information.png) -->
+
+## 4. Source USB identification
+
+The source was checked in three places before acquisition, because imaging the wrong device would make the evidence invalid.
+
+| Check | System disk | Source USB |
+| --- | --- | --- |
+| Disk Management | Disk 0, Basic, 79.98 GB | Disk 1, Removable, 29.30 GB, FAT32 (E:) |
+| Device Manager | VBOX HARDDISK | VendorCo ProductCode USB Device |
+| FTK Imager | `\\.\PHYSICALDRIVE0` | `\\.\PHYSICALDRIVE1` |
+
+"VendorCo ProductCode" is a generic identifier rather than a real brand, so the device was identified by its removable type, size and USB connection.
+
+**Figure 6. USB shown as Disk 1, Removable (18:06)**
+
+![Disk Management showing Disk 1 as a 29.30 GB removable disk](screenshots/02-disk-management.png)
+
+**Figure 7. USB hardware IDs in Device Manager (18:07)**
+
+![Device Manager hardware IDs for the USB device](screenshots/03-hardware-ids.png)
+
+**Figure 8. Working folder for the lab on the computer (18:16)**
+
+![Disk Management beside the CIP-B102-Lab2 working folder](screenshots/05-working-folder.png)
+
+**Figure 9. Drives offered by FTK Imager (18:18)**
+
+![FTK Imager drive list showing PHYSICALDRIVE0 and PHYSICALDRIVE1](screenshots/06-ftk-drive-list.png)
+
+**Figure 10. Source USB selected as PHYSICALDRIVE1 (18:35)**
+
+![PHYSICALDRIVE1 selected as the source drive](screenshots/07-source-selected.png)
+
+## 5. Image acquisition
+
+### 5.1 Configuration
+
+The physical drive was chosen so that the image covers the whole device, including the partition table and unallocated space. The destination was the computer's C: drive, not the source USB. **Verify images after they are created** was enabled.
+
+**Figure 11. Image source and verification option (18:43)**
+
+![Create Image dialog with PHYSICALDRIVE1 and verification enabled](screenshots/08-verify-enabled.png)
+
+> **[SCREENSHOT PENDING] Figure 12. Image destination, type, filename and fragment size**
+> Save as `screenshots/14-image-destination.png`
+
+<!-- ![Image destination settings](screenshots/14-image-destination.png) -->
+
+### 5.2 First attempt: failed
+
+The first acquisition stopped after 23 minutes 56 seconds. The visible part of the status read "Failure: The specified network resource or device is no longe…", which indicates that Windows lost its connection to the USB during imaging. The progress bar had not reached the end, so this attempt did not produce a complete image.
+
+**Figure 13. Failed first acquisition (19:16)**
+
+![FTK Imager reporting a failure after 23 minutes 56 seconds](screenshots/09-first-attempt-failed.png)
+
+Cause: `[ENTER if known, e.g. USB disconnected from the virtual machine]`
+
+Action taken: `[ENTER what was changed before the second attempt, and whether the partial image was deleted]`
+
+### 5.3 Second attempt
+
+| Result | Observed value |
+| --- | --- |
+| Start time | `[ENTER]` |
+| End time | `[ENTER]` |
+| Sector count | `[ENTER from the FTK Imager summary]` |
+| Bad blocks | None found in image |
+
+> **[SCREENSHOT PENDING] Figure 14. Acquisition completed successfully**
+> Save as `screenshots/15-acquisition-complete.png`
+
+<!-- ![Completed acquisition](screenshots/15-acquisition-complete.png) -->
+
+> **[SCREENSHOT PENDING] Figure 15. Image file or files in the destination folder**
+> Save as `screenshots/16-image-files.png`
+
+<!-- ![Image files in the destination folder](screenshots/16-image-files.png) -->
+
+## 6. Hash verification
+
+A cryptographic hash is a fixed-length value calculated from data. Changing even one bit produces a different value, so matching hashes show that two sets of data are identical. SHA-256 is the strongest of the three algorithms here, because practical collisions are known for both MD5 and SHA-1.
+
+### 6.1 FTK Imager verification
+
+The report hash is the value FTK Imager recorded while reading the source USB. The computed hash is calculated afterwards by reading the finished image.
+
+| Algorithm | Report hash (source, during acquisition) | Computed hash (image) | Result |
+| --- | --- | --- | --- |
+| MD5 | `abe123ac6be39e30ef844fcf37309ea2` | `abe123ac6be39e30ef844fcf37309ea2` | **Match** |
+| SHA-1 | `c0e8880fcba403ba5e4ad26e1c7d36e27d9d0fca` | `c0e8880fcba403ba5e4ad26e1c7d36e27d9d0fca` | **Match** |
+
+**Figure 16. FTK Imager verification results (20:04)**
+
+![Drive/Image Verify Results showing matching MD5 and SHA-1 hashes and no bad blocks](screenshots/10-verify-results.png)
+
+> **[SCREENSHOT PENDING] Figure 17. Top of the verification window, showing image name and sector count**
+> Save as `screenshots/17-verify-results-top.png`
+
+<!-- ![Top of the verification results](screenshots/17-verify-results-top.png) -->
+
+### 6.2 SHA-256 verification
+
+The FTK Imager results above do not include SHA-256, so it was calculated separately.
+
+| Item | SHA-256 |
+| --- | --- |
+| Source USB | `[PASTE]` |
+| Acquired image | `[PASTE]` |
+| Result | `[MATCH / NO MATCH]` |
+
+Tool used: `[ENTER]`
+
+`[If the values do not match, explain the likely cause here. Otherwise delete this line.]`
+
+> **[SCREENSHOT PENDING] Figure 18. SHA-256 of the source USB and the image**
+> Save as `screenshots/18-sha256.png`
+
+<!-- ![SHA-256 hashes of source and image](screenshots/18-sha256.png) -->
+
+## 7. Image validation
+
+Matching hashes show that the copy is exact. Validation shows that the image is also readable and holds the expected evidence. The image is added to FTK Imager through **File > Add Evidence Item > Image File**, then browsed to the evidence folder.
+
+| Check | Result |
+| --- | --- |
+| Image opens in FTK Imager | `[YES / NO]` |
+| `CIP-B102-Lab4-Evidence` folder present | `[YES / NO]` |
+| `sharon_omowumi.txt` present | `[YES / NO]` |
+| File contents match Figure 3 | `[YES / NO]` |
+
+> **[SCREENSHOT PENDING] Figure 19. `sharon_omowumi.txt` located inside the acquired image**
+> Save as `screenshots/19-file-in-image.png`
+
+<!-- ![Evidence file inside the acquired image](screenshots/19-file-in-image.png) -->
+
+## 8. Risks of low-level imaging tools
+
+| Risk | Consequence | Control |
+| --- | --- | --- |
+| Wrong device selected | The wrong evidence is imaged | Match disk number, size and type before starting |
+| Device disconnects during imaging | The image is incomplete | Use a stable connection, check the final status and repeat if it fails |
+| Source is writable | Timestamps or data may change | Use a hardware write blocker in casework |
+| Image saved to the source USB | Evidence is overwritten | Save to a separate disk with enough free space |
+| Image not verified | Errors go unnoticed | Enable verification and compare hashes |
+
+## 9. Reflection
+
+`[SHARON TO WRITE, about 100 to 150 words. Consider: the failed first attempt and how it was resolved, what was hardest, and what you would do differently on a real case.]`
+
+## 10. Conclusion
+
+`[SHARON TO WRITE, 3 to 4 sentences, once all results are in. State whether the image was acquired, whether the hashes matched, whether the evidence file was found, and what that says about the integrity of the image.]`
+
+## 11. Required evidence checklist
+
+| Required evidence | Where | Status |
+| --- | --- | --- |
+| USB visible on the acquisition system | Figure 1 | Done |
+| Evidence folder and text file | Figure 2 | Pending |
+| Contents of the evidence file | Figure 3 | Pending |
+| Completed acquisition information | Section 3, Figure 5 | Partly done |
+| Correct source USB identification | Figures 6 to 10 | Done |
+| Tool configuration and completion | Figures 11 to 15 | Partly done |
+| MD5 of source and image | Figure 16 | Done (FTK Imager) |
+| SHA-256 of source and image | Figure 18 | Pending |
+| Proof the image contains the text file | Figure 19 | Pending |
+| Final PDF report with reflection and conclusion | `[ADD LINK TO PDF]` | Pending |
