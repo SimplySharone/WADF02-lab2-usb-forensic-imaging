@@ -96,25 +96,30 @@ The source was checked in three places before acquisition, because imaging the w
 
 "VendorCo ProductCode" is a generic identifier rather than a real brand, so the device was identified by its removable type, size and USB connection.
 
-**Figure 6. USB shown as Disk 1, Removable (18:06)**
+**Figure 6. USB shown as Disk 1, Removable**
 
-![Disk Management showing Disk 1 as a 29.30 GB removable disk](screenshots/02-disk-management.png)
+<img width="1539" height="765" alt="Screenshot 2026-12-19 181833" src="https://github.com/user-attachments/assets/ff76b68e-6f47-40e6-bfd9-ad91e3278c74" />
 
-**Figure 7. USB hardware IDs in Device Manager (18:07)**
 
-![Device Manager hardware IDs for the USB device](screenshots/03-hardware-ids.png)
+**Figure 7. USB hardware IDs in Device Manager**
 
-**Figure 8. Working folder for the lab on the computer (18:16)**
+<img width="722" height="458" alt="Screenshot 2026-12-19 182107" src="https://github.com/user-attachments/assets/c5fd5c2c-74cf-4c16-9f60-3157b9b63672" />
 
-![Disk Management beside the CIP-B102-Lab2 working folder](screenshots/05-working-folder.png)
 
-**Figure 9. Drives offered by FTK Imager (18:18)**
+**Figure 8. Working folder for the lab on the computer**
 
-![FTK Imager drive list showing PHYSICALDRIVE0 and PHYSICALDRIVE1](screenshots/06-ftk-drive-list.png)
+<img width="649" height="506" alt="Screenshot 2026-12-19 184331" src="https://github.com/user-attachments/assets/bd7b81fc-f53d-438d-b585-d7aa24f3a629" />
 
-**Figure 10. Source USB selected as PHYSICALDRIVE1 (18:35)**
 
-![PHYSICALDRIVE1 selected as the source drive](screenshots/07-source-selected.png)
+**Figure 9. Drives offered by FTK Imager**
+
+<img width="1586" height="790" alt="Screenshot 2026-12-19 191641" src="https://github.com/user-attachments/assets/36302426-2eae-4891-a7c5-522e62e60f9e" />
+
+
+**Figure 10. Source USB selected as PHYSICALDRIVE1**
+
+<img width="1540" height="774" alt="Screenshot 2026-12-19 200416" src="https://github.com/user-attachments/assets/b1ea38df-611f-493b-94b7-1691a2241a8a" />
+
 
 ## 5. Image acquisition
 
